@@ -60,7 +60,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Tom Ford Black Orchid",
                     Description = "Смел и луксозен, Black Orchid е емблематичен тъмен флорален аромат от Tom Ford. Черен трюфел, гардения, иланг-иланг и черни орхидеи се сливат с мексикански шоколад, пачули и кехлибар в неповторима унисекс ароматна симфония.",
-                    Price = "150.00", OriginalPrice = "NULL",
+                    Price = 150.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/tom ford black orchid.jpg",
                     Brand = "Tom Ford", Size = "50 ml", Concentration = "EDP",
                     StockQuantity = 10, Category = "Unisex",
@@ -71,7 +71,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Carolina Herrera Good Girl",
                     Description = "Контрастът между деня и нощта, между добродетелността и соблазна. Good Girl е смел дамски аромат в емблематичния флакон-обувка. Жасмин самбак и туберозата срещат кафе, тонка и какао в мощна флорална ориенталска интерпретация.",
-                    Price = "85.00", OriginalPrice = "NULL",
+                    Price = 85.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/carolina herrera good girl.jpg",
                     Brand = "Carolina Herrera", Size = "50 ml", Concentration = "EDP",
                     StockQuantity = 15, Category = "Women",
@@ -82,7 +82,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Carolina Herrera Bad Boy Extreme",
                     Description = "Смел, интензивен и провокативен. Bad Boy Extreme е по-тъмна, по-дълбока итерация на иконичния Bad Boy. Пикантен джинджифил, бергамот и какао абсолют се разкриват над богата основа от ветивер, пачули и боб тонка.",
-                    Price = "80.00", OriginalPrice = "NULL",
+                    Price = 80.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/carrolina herrera bad boy extreme.jpg",
                     Brand = "Carolina Herrera", Size = "50 ml", Concentration = "EDP",
                     StockQuantity = 12, Category = "Men",
@@ -93,7 +93,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Parfums de Marly Layton",
                     Description = "Layton е бляскав мъжки аромат с прекрасна свежест, подчертана от богатство и елегантност. Пикантна ябълка, лавандула, бергамот и мандарина срещат виолетка, жасмин и геран в един от най-обичаните нишови аромати на нашето поколение.",
-                    Price = "225.00", OriginalPrice = "NULL",
+                    Price = 225.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/parfums de marly layton.jpg",
                     Brand = "Parfums de Marly", Size = "75 ml", Concentration = "EDP",
                     StockQuantity = 10, Category = "Men",
@@ -104,7 +104,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Parfums de Marly Greenley",
                     Description = "Greenley е свеж и чувствен зелен аромат от Parfums de Marly. Сицилиански бергамот, зелена ябълка и мандарина отварят с вибрираща свежест, сърцето разкрива кашмеран, кедър и виолетково листо, а основата от дъбов мъх, мускус и амберово дърво осигурява дълготрайна топлина.",
-                    Price = "225.00", OriginalPrice = "NULL",
+                    Price = 225.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/parfums de marly greenley.jpg",
                     Brand = "Parfums de Marly", Size = "75 ml", Concentration = "EDP",
                     StockQuantity = 8, Category = "Unisex",
@@ -115,7 +115,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Parfums de Marly Althaïr",
                     Description = "Althaïr е смел и изискан ориенталски аромат от Parfums de Marly. Пикантно начало от канела, кардамон и бергамот се разкрива в топло сърце от бурбонска ванилия и елеми, а основата от амброксан, гуаяково дърво и пралине създава опияняващ, сладък и дълготраен шлейф.",
-                    Price = "225.00", OriginalPrice = "NULL",
+                    Price = 225.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/parfums de marly althair.jpg",
                     Brand = "Parfums de Marly", Size = "75 ml", Concentration = "EDP",
                     StockQuantity = 8, Category = "Men",
@@ -126,7 +126,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Parfums de Marly Delina Exclusif",
                     Description = "Delina Exclusif е интензивна, по-богата и по-чувствена версия на легендарната Delina. Личи, круша и тамян отварят с екзотична свежест, сърцето разкрива дамаска роза и уд, а основата от ванилия и кехлибар осигурява луксозно дамско изражение.",
-                    Price = "305.00", OriginalPrice = "NULL",
+                    Price = 305.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/parfums de marly - delina exclusif.jpg",
                     Brand = "Parfums de Marly", Size = "75 ml", Concentration = "EDP",
                     StockQuantity = 6, Category = "Women",
@@ -137,7 +137,7 @@ namespace MVC.Intro.Data
                 new {
                     Name = "Maison Francis Kurkdjian Baccarat Rouge 540",
                     Description = "Baccarat Rouge 540 е ароматният феномен на нашето поколение. Роден от сътрудничеството между Maison Francis Kurkdjian и кристалната династия Baccarat, той съчетава шафран, жасмин, кедър и горчиви бадеми в прочут, дълготраен аромат с уникален светещ характер.",
-                    Price = "265.00", OriginalPrice = "NULL",
+                    Price = 265.00m, OriginalPrice = (decimal?)null,
                     ImageUrl = "/images/Maison Francis Kurkdjian Baccarat Rouge 540.jpg",
                     Brand = "Maison Francis Kurkdjian", Size = "70 ml", Concentration = "EDP",
                     StockQuantity = 5, Category = "Luxury Fragrances",
@@ -155,42 +155,29 @@ namespace MVC.Intro.Data
                     await checkCmd.OpenAsync();
 
                 using var exists = checkCmd.CreateCommand();
-                exists.CommandText = $"SELECT COUNT(*) FROM Products WHERE Name = '{EscapeSql(p.Name)}'";
+                exists.CommandText = "SELECT COUNT(*) FROM Products WHERE Name = @name";
+                var nameParam = exists.CreateParameter();
+                nameParam.ParameterName = "@name";
+                nameParam.Value = p.Name;
+                exists.Parameters.Add(nameParam);
                 var count = (long)(await exists.ExecuteScalarAsync() ?? 0L);
                 if (count > 0) continue;
 
                 // Insert product
-                var id = Guid.NewGuid().ToString();
-                var notes = EscapeSql(p.Notes);
-                var description = EscapeSql(p.Description);
-                var name = EscapeSql(p.Name);
-                var brand = EscapeSql(p.Brand);
-                var imageUrl = EscapeSql(p.ImageUrl);
-                var size = EscapeSql(p.Size);
-                var concentration = EscapeSql(p.Concentration);
-                var category = EscapeSql(p.Category);
-                var fragranceFamily = EscapeSql(p.FragranceFamily);
+                var id = Guid.NewGuid().ToString().ToUpperInvariant();
 
-                await db.Database.ExecuteSqlRawAsync(
-                    $"INSERT INTO Products (Id, Name, Description, Price, OriginalPrice, ImageUrl, Brand, Size, Concentration, StockQuantity, Category, IsBestseller, IsFeatured, Notes, FragranceFamily) " +
-                    $"VALUES ('{id}', '{name}', '{description}', {p.Price}, {p.OriginalPrice}, " +
-                    $"'{imageUrl}', '{brand}', '{size}', '{concentration}', {p.StockQuantity}, " +
-                    $"'{category}', {p.IsBestseller}, {p.IsFeatured}, '{notes}', '{fragranceFamily}')");
+                await db.Database.ExecuteSqlInterpolatedAsync(
+                    $"INSERT INTO Products (Id, Name, Description, Price, OriginalPrice, ImageUrl, Brand, Size, Concentration, StockQuantity, Category, IsBestseller, IsFeatured, Notes, FragranceFamily) VALUES ({id}, {p.Name}, {p.Description}, {p.Price}, {p.OriginalPrice}, {p.ImageUrl}, {p.Brand}, {p.Size}, {p.Concentration}, {p.StockQuantity}, {p.Category}, {p.IsBestseller}, {p.IsFeatured}, {p.Notes}, {p.FragranceFamily})");
 
                 // Insert variants
                 var variants = SeedData.GetVariantsForPublic(p.Name, p.Brand);
                 foreach (var v in variants)
                 {
-                    var vid = Guid.NewGuid().ToString();
-                    var priceStr = v.Price.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-                    var opStr = v.OriginalPrice.HasValue
-                        ? v.OriginalPrice.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)
-                        : "NULL";
+                    var vid = Guid.NewGuid().ToString().ToUpperInvariant();
 
                     await db.Database.ExecuteSqlRawAsync("PRAGMA foreign_keys = OFF");
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) " +
-                        $"VALUES ('{vid}', '{id}', {v.SizeMl}, {priceStr}, {opStr}, {v.StockQuantity}, 1)");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ({vid}, {id}, {v.SizeMl}, {v.Price}, {v.OriginalPrice}, {v.StockQuantity}, 1)");
                     await db.Database.ExecuteSqlRawAsync("PRAGMA foreign_keys = ON");
                 }
             }
@@ -245,38 +232,37 @@ namespace MVC.Intro.Data
                 if (correction == null) continue;
 
                 // Use raw SQL updates to avoid EF concurrency issues on startup
-                var id = p.Id.ToString();
+                var id = p.Id.ToString().ToUpperInvariant();
 
                 if (correction.Notes != null && p.Notes != correction.Notes)
                 {
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE Products SET Notes = '{EscapeSql(correction.Notes)}' WHERE Id = '{id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE Products SET Notes = {correction.Notes} WHERE Id = {id}");
                 }
                 if (correction.Description != null && p.Description != correction.Description)
                 {
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE Products SET Description = '{EscapeSql(correction.Description)}' WHERE Id = '{id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE Products SET Description = {correction.Description} WHERE Id = {id}");
                 }
                 if (correction.FragranceFamily != null && p.FragranceFamily != correction.FragranceFamily)
                 {
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE Products SET FragranceFamily = '{EscapeSql(correction.FragranceFamily)}' WHERE Id = '{id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE Products SET FragranceFamily = {correction.FragranceFamily} WHERE Id = {id}");
                 }
                 if (correction.Concentration != null && p.Concentration != correction.Concentration)
                 {
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE Products SET Concentration = '{EscapeSql(correction.Concentration)}' WHERE Id = '{id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE Products SET Concentration = {correction.Concentration} WHERE Id = {id}");
                 }
                 if (correction.BasePrice.HasValue && p.Price != correction.BasePrice.Value)
                 {
-                    var priceStr = correction.BasePrice.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE Products SET Price = {priceStr} WHERE Id = '{id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE Products SET Price = {correction.BasePrice.Value} WHERE Id = {id}");
                 }
                 if (correction.RemoveOriginalPrice && p.OriginalPrice.HasValue)
                 {
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE Products SET OriginalPrice = NULL WHERE Id = '{id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE Products SET OriginalPrice = NULL WHERE Id = {id}");
                 }
             }
 
@@ -284,8 +270,6 @@ namespace MVC.Intro.Data
             foreach (var entry in db.ChangeTracker.Entries<Product>().ToList())
                 entry.State = Microsoft.EntityFrameworkCore.EntityState.Detached;
         }
-
-        private static string EscapeSql(string s) => s.Replace("'", "''");
 
         // ─────────────────────────────────────────────────────────────────────────────
         // 3. Correct existing variant prices
@@ -305,22 +289,20 @@ namespace MVC.Intro.Data
 
                 if (v.Price != correction.Price)
                 {
-                    var priceStr = correction.Price.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"UPDATE ProductVariants SET Price = {priceStr} WHERE Id = '{v.Id}'");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"UPDATE ProductVariants SET Price = {correction.Price} WHERE Id = {v.Id}");
                 }
                 if (v.OriginalPrice != correction.OriginalPrice)
                 {
                     if (correction.OriginalPrice.HasValue)
                     {
-                        var opStr = correction.OriginalPrice.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-                        await db.Database.ExecuteSqlRawAsync(
-                            $"UPDATE ProductVariants SET OriginalPrice = {opStr} WHERE Id = '{v.Id}'");
+                        await db.Database.ExecuteSqlInterpolatedAsync(
+                            $"UPDATE ProductVariants SET OriginalPrice = {correction.OriginalPrice.Value} WHERE Id = {v.Id}");
                     }
                     else
                     {
-                        await db.Database.ExecuteSqlRawAsync(
-                            $"UPDATE ProductVariants SET OriginalPrice = NULL WHERE Id = '{v.Id}'");
+                        await db.Database.ExecuteSqlInterpolatedAsync(
+                            $"UPDATE ProductVariants SET OriginalPrice = NULL WHERE Id = {v.Id}");
                     }
                 }
             }
@@ -339,27 +321,25 @@ namespace MVC.Intro.Data
 
             if (exists) return;
 
-            var productId = Guid.NewGuid().ToString();
+            var productId = Guid.NewGuid().ToString().ToUpperInvariant();
             var notes = "Връхни: Джинджифил, Бергамот, Зелена ябълка | Сърце: Лавандула, Салвия, Геран | База: Ветивер, Кедър, Ела, Боб тонка";
             var description = "Y Eau de Parfum е смело и интензивно изражение на съвременната мъжественост от Yves Saint Laurent. Пикантен джинджифил, бергамот и зелена ябълка отварят с електризираща свежест, сърцето разкрива лавандула, салвия и геран, а дълбоката основа от ветивер, кедър и боб тонка осигурява неустоим ароматен подпис.";
 
-            // Insert product via raw SQL to bypass FK issues
-            await db.Database.ExecuteSqlRawAsync(
-                $"INSERT OR IGNORE INTO Products (Id, Name, Description, Price, OriginalPrice, ImageUrl, Brand, Size, Concentration, StockQuantity, Category, IsBestseller, IsFeatured, Notes, FragranceFamily) " +
-                $"VALUES ('{productId}', 'Yves Saint Laurent Y', '{EscapeSql(description)}', 95.00, NULL, " +
-                $"'/images/Gemini_Generated_Image_izenq4izenq4izen.jpg', 'Yves Saint Laurent', '60 ml', 'EDP', 12, 'Men', 0, 0, '{EscapeSql(notes)}', 'Дървесен Ароматен')");
+            // Insert product via parameterized SQL to bypass FK issues
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"INSERT OR IGNORE INTO Products (Id, Name, Description, Price, OriginalPrice, ImageUrl, Brand, Size, Concentration, StockQuantity, Category, IsBestseller, IsFeatured, Notes, FragranceFamily) VALUES ({productId}, 'Yves Saint Laurent Y', {description}, 95.00, NULL, '/images/Gemini_Generated_Image_izenq4izenq4izen.jpg', 'Yves Saint Laurent', '60 ml', 'EDP', 12, 'Men', 0, 0, {notes}, 'Дървесен Ароматен')");
 
-            // Insert variants via raw SQL
-            var v1 = Guid.NewGuid().ToString();
-            var v2 = Guid.NewGuid().ToString();
-            var v3 = Guid.NewGuid().ToString();
+            // Insert variants via parameterized SQL
+            var v1 = Guid.NewGuid().ToString().ToUpperInvariant();
+            var v2 = Guid.NewGuid().ToString().ToUpperInvariant();
+            var v3 = Guid.NewGuid().ToString().ToUpperInvariant();
 
-            await db.Database.ExecuteSqlRawAsync(
-                $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ('{v1}', '{productId}', 60, 95.00, NULL, 12, 1)");
-            await db.Database.ExecuteSqlRawAsync(
-                $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ('{v2}', '{productId}', 100, 130.00, NULL, 8, 1)");
-            await db.Database.ExecuteSqlRawAsync(
-                $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ('{v3}', '{productId}', 200, 180.00, NULL, 5, 1)");
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ({v1}, {productId}, 60, 95.00, NULL, 12, 1)");
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ({v2}, {productId}, 100, 130.00, NULL, 8, 1)");
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"INSERT OR IGNORE INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ({v3}, {productId}, 200, 180.00, NULL, 5, 1)");
         }
 
         // ─────────────────────────────────────────────────────────────────────────────
@@ -398,7 +378,11 @@ namespace MVC.Intro.Data
                     await conn.OpenAsync();
 
                 using var sizeCmd = conn.CreateCommand();
-                sizeCmd.CommandText = $"SELECT SizeMl FROM ProductVariants WHERE ProductId = '{product.Id}'";
+                sizeCmd.CommandText = "SELECT SizeMl FROM ProductVariants WHERE ProductId = @productId";
+                var pidParam = sizeCmd.CreateParameter();
+                pidParam.ParameterName = "@productId";
+                pidParam.Value = product.Id;
+                sizeCmd.Parameters.Add(pidParam);
                 using var sizeReader = await sizeCmd.ExecuteReaderAsync();
                 var existingSizes = new System.Collections.Generic.HashSet<int>();
                 while (await sizeReader.ReadAsync())
@@ -409,17 +393,12 @@ namespace MVC.Intro.Data
 
                 foreach (var v in allExpected.Where(v => !existingSizes.Contains(v.SizeMl)))
                 {
-                    var id = Guid.NewGuid().ToString();
-                    var productId = product.Id.ToString();
-                    var priceStr = v.Price.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-                    var opStr = v.OriginalPrice.HasValue
-                        ? v.OriginalPrice.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)
-                        : "NULL";
+                    var id = Guid.NewGuid().ToString().ToUpperInvariant();
+                    var productId = product.Id.ToString().ToUpperInvariant();
 
                     await db.Database.ExecuteSqlRawAsync("PRAGMA foreign_keys = OFF");
-                    await db.Database.ExecuteSqlRawAsync(
-                        $"INSERT INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) " +
-                        $"VALUES ('{id}', '{productId}', {v.SizeMl}, {priceStr}, {opStr}, {v.StockQuantity}, 1)");
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"INSERT INTO ProductVariants (Id, ProductId, SizeMl, Price, OriginalPrice, StockQuantity, IsAvailable) VALUES ({id}, {productId}, {v.SizeMl}, {v.Price}, {v.OriginalPrice}, {v.StockQuantity}, 1)");
                     await db.Database.ExecuteSqlRawAsync("PRAGMA foreign_keys = ON");
                 }
             }

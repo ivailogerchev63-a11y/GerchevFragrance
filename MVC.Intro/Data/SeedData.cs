@@ -55,8 +55,10 @@ namespace MVC.Intro.Data
                 var variants = GetVariantsFor(product.Name, product.Brand ?? "");
                 foreach (var v in variants)
                 {
-                    var id = Guid.NewGuid().ToString();
-                    var productId = product.Id.ToString();
+                    // EF/SQLite stores Guid as UPPERCASE TEXT, so raw SQL inserts
+                    // must use the same casing or EF lookups by Id won't match.
+                    var id = Guid.NewGuid().ToString().ToUpperInvariant();
+                    var productId = product.Id.ToString().ToUpperInvariant();
                     var originalPrice = v.OriginalPrice.HasValue ? v.OriginalPrice.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) : "NULL";
                     var priceStr = v.Price.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
 

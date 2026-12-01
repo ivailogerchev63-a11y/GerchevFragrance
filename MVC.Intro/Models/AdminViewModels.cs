@@ -11,9 +11,38 @@ namespace MVC.Intro.Models
         public int LowStockProducts { get; set; }
         public int TotalOrders { get; set; }
         public int TotalCustomers { get; set; }
+        public int TotalCategories { get; set; }
+        public int NewOrders { get; set; }
+        public int CompletedOrders { get; set; }
         public decimal TotalRevenue { get; set; }
         public List<Order> RecentOrders { get; set; } = new();
         public List<AdminAuditLog> RecentActivity { get; set; } = new();
+        public List<ApplicationUser> RecentUsers { get; set; } = new();
+    }
+
+    // ─── Categories ────────────────────────────────────────────────────────────
+
+    public class AdminCategoryListViewModel
+    {
+        public List<AdminCategoryRow> Categories { get; set; } = new();
+        public string? NewName { get; set; }
+    }
+
+    public class AdminCategoryRow
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public int ProductCount { get; set; }
+    }
+
+    public class AdminCategoryRenameViewModel
+    {
+        public string OldName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Името на категорията е задължително")]
+        [StringLength(50)]
+        [Display(Name = "Ново име")]
+        public string NewName { get; set; } = string.Empty;
     }
 
     // ─── Products ──────────────────────────────────────────────────────────────

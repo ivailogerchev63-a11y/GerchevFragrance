@@ -46,12 +46,29 @@ namespace MVC.Intro.Controllers
             var lowStock = await _db.Products.Where(p => p.StockQuantity > 0 && p.StockQuantity <= 3).CountAsync();
             var totalOrders = await _db.Orders.CountAsync();
             var totalCustomers = await _userManager.Users.CountAsync();
-            var totalRevenue = await _db.Orders
+            var totalCategories = await _db.Products
+                .Where(p => p.Category != null && p.Category != "")
+                .Select(p => p.Category)
+                .Distinct()
+                .CountAsync();
+            var weekAgo = DateTime.UtcNow.AddDays(-7);
+            var newOrders = await _db.Orders.CountAsync(o => o.OrderDate >= weekAgo);
+            var completedOrders = await _db.Orders.CountAsync(o => o.Status == "Доставена");
+            // SQLite has no decimal type, so "Sum" over a decimal column cannot be
+            // translated to SQL. Pull the values and aggregate on the client.
+            var revenueValues = await _db.Orders
                 .Where(o => o.Status != "Отказана")
-                .SumAsync(o => (decimal?)o.TotalAmount) ?? 0m;
+                .Select(o => o.TotalAmount)
+                .ToListAsync();
+            var totalRevenue = revenueValues.Sum();
 
             var recentOrders = await _db.Orders
                 .OrderByDescending(o => o.OrderDate)
+                .Take(5)
+                .ToListAsync();
+
+            var recentUsers = await _userManager.Users
+                .OrderByDescending(u => u.Id)
                 .Take(5)
                 .ToListAsync();
 
@@ -67,9 +84,13 @@ namespace MVC.Intro.Controllers
                 LowStockProducts = lowStock,
                 TotalOrders = totalOrders,
                 TotalCustomers = totalCustomers,
+                TotalCategories = totalCategories,
+                NewOrders = newOrders,
+                CompletedOrders = completedOrders,
                 TotalRevenue = totalRevenue,
                 RecentOrders = recentOrders,
-                RecentActivity = recentActivity
+                RecentActivity = recentActivity,
+                RecentUsers = recentUsers
             };
 
             return View(vm);
@@ -109,9 +130,18 @@ namespace MVC.Intro.Controllers
 
         // ─── CREATE PRODUCT ─────────────────────────────────────────────────────
 
-        [HttpGet]
-        public IActionResult CreateProduct()
+        private async Task SetCategoryOptionsAsync()
         {
+            ViewBag.Categories = await _db.Categories
+                .OrderBy(c => c.Name)
+                .Select(c => c.Name)
+                .ToListAsync();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateProduct()
+        {
+            await SetCategoryOptionsAsync();
             return View(new AdminProductEditViewModel());
         }
 
@@ -120,7 +150,10 @@ namespace MVC.Intro.Controllers
         public async Task<IActionResult> CreateProduct(AdminProductEditViewModel vm)
         {
             if (!ModelState.IsValid)
+            {
+                await SetCategoryOptionsAsync();
                 return View(vm);
+            }
 
             string? imageUrl = null;
 
@@ -130,6 +163,7 @@ namespace MVC.Intro.Controllers
                 if (uploadResult.error != null)
                 {
                     ModelState.AddModelError("ImageFile", uploadResult.error);
+                    await SetCategoryOptionsAsync();
                     return View(vm);
                 }
                 imageUrl = uploadResult.path;
@@ -174,6 +208,8 @@ namespace MVC.Intro.Controllers
             var product = await _db.Products.FindAsync(id);
             if (product == null) return NotFound();
 
+            await SetCategoryOptionsAsync();
+
             var vm = new AdminProductEditViewModel
             {
                 Id = product.Id,
@@ -201,7 +237,10 @@ namespace MVC.Intro.Controllers
         public async Task<IActionResult> EditProduct(AdminProductEditViewModel vm)
         {
             if (!ModelState.IsValid)
+            {
+                await SetCategoryOptionsAsync();
                 return View(vm);
+            }
 
             var product = await _db.Products.FindAsync(vm.Id);
             if (product == null) return NotFound();
@@ -213,6 +252,7 @@ namespace MVC.Intro.Controllers
                 if (uploadResult.error != null)
                 {
                     ModelState.AddModelError("ImageFile", uploadResult.error);
+                    await SetCategoryOptionsAsync();
                     return View(vm);
                 }
                 product.ImageUrl = uploadResult.path;
@@ -512,11 +552,15 @@ namespace MVC.Intro.Controllers
 
             // Build rows with order stats
             var userEmails = users.Select(u => u.Email!.ToLower()).ToList();
-            var orderStats = await _db.Orders
+            // Aggregate on the client — SQLite cannot translate "Sum" over decimal.
+            var orderAmounts = await _db.Orders
                 .Where(o => userEmails.Contains(o.CustomerEmail.ToLower()))
-                .GroupBy(o => o.CustomerEmail.ToLower())
-                .Select(g => new { Email = g.Key, Count = g.Count(), Spent = g.Sum(o => o.TotalAmount) })
+                .Select(o => new { Email = o.CustomerEmail.ToLower(), o.TotalAmount })
                 .ToListAsync();
+            var orderStats = orderAmounts
+                .GroupBy(x => x.Email)
+                .Select(g => new { Email = g.Key, Count = g.Count(), Spent = g.Sum(x => x.TotalAmount) })
+                .ToList();
 
             var rows = users.Select(u => new AdminCustomerRow
             {
@@ -553,7 +597,87 @@ namespace MVC.Intro.Controllers
 
             ViewBag.User = user;
             ViewBag.Orders = orders;
+            ViewBag.Roles = await _userManager.GetRolesAsync(user);
+            ViewBag.IsLockedOut = user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow;
             return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleUserRole(string id)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null) return NotFound();
+
+            var isAdmin = await _userManager.IsInRoleAsync(user, "Admin");
+
+            if (isAdmin)
+            {
+                // Protect the last remaining administrator
+                var adminCount = (await _userManager.GetUsersInRoleAsync("Admin")).Count;
+                if (adminCount <= 1)
+                {
+                    TempData["ErrorMessage"] = "Не може да се премахне ролята Admin — това е последният администратор.";
+                    return RedirectToAction(nameof(CustomerDetails), new { id });
+                }
+
+                await _userManager.RemoveFromRoleAsync(user, "Admin");
+                await LogAuditAsync("RoleRemoved", $"Премахната роля Admin от: {user.Email}", "User", id);
+                TempData["SuccessMessage"] = $"Ролята Admin беше премахната от {user.Email}.";
+            }
+            else
+            {
+                await _userManager.AddToRoleAsync(user, "Admin");
+                await LogAuditAsync("RoleAdded", $"Добавена роля Admin към: {user.Email}", "User", id);
+                TempData["SuccessMessage"] = $"Ролята Admin беше добавена към {user.Email}.";
+            }
+
+            return RedirectToAction(nameof(CustomerDetails), new { id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleUserLockout(string id)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null) return NotFound();
+
+            // Never lock out yourself or the last administrator
+            var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (user.Id == currentUserId)
+            {
+                TempData["ErrorMessage"] = "Не можете да блокирате собствения си акаунт.";
+                return RedirectToAction(nameof(CustomerDetails), new { id });
+            }
+
+            var isLockedOut = user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow;
+
+            if (isLockedOut)
+            {
+                await _userManager.SetLockoutEndDateAsync(user, null);
+                await _userManager.ResetAccessFailedCountAsync(user);
+                await LogAuditAsync("UserUnlocked", $"Потребителят отключен: {user.Email}", "User", id);
+                TempData["SuccessMessage"] = $"Потребителят {user.Email} беше отключен.";
+            }
+            else
+            {
+                // Check if target is the last admin before blocking
+                if (await _userManager.IsInRoleAsync(user, "Admin"))
+                {
+                    var adminCount = (await _userManager.GetUsersInRoleAsync("Admin")).Count;
+                    if (adminCount <= 1)
+                    {
+                        TempData["ErrorMessage"] = "Не може да се блокира последният администратор.";
+                        return RedirectToAction(nameof(CustomerDetails), new { id });
+                    }
+                }
+
+                await _userManager.SetLockoutEndDateAsync(user, DateTimeOffset.UtcNow.AddYears(100));
+                await LogAuditAsync("UserLocked", $"Потребителят блокиран: {user.Email}", "User", id);
+                TempData["SuccessMessage"] = $"Потребителят {user.Email} беше блокиран.";
+            }
+
+            return RedirectToAction(nameof(CustomerDetails), new { id });
         }
 
         // ─── DISCOUNTS ──────────────────────────────────────────────────────────
@@ -744,6 +868,138 @@ namespace MVC.Intro.Controllers
                 $"{product.Name}: IsFeatured = {product.IsFeatured}", "Product", id.ToString());
 
             return Json(new { success = true, isFeatured = product.IsFeatured });
+        }
+
+        // ─── CATEGORIES ─────────────────────────────────────────────────────────
+
+        public async Task<IActionResult> Categories()
+        {
+            // Ensure every category string used by products exists in the table
+            var productCategories = await _db.Products
+                .Where(p => p.Category != null && p.Category != "")
+                .Select(p => p.Category!)
+                .Distinct()
+                .ToListAsync();
+
+            var existingNames = await _db.Categories.Select(c => c.Name).ToListAsync();
+            foreach (var name in productCategories)
+            {
+                if (!existingNames.Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)))
+                {
+                    _db.Categories.Add(new Category { Name = name.Trim() });
+                }
+            }
+            await _db.SaveChangesAsync();
+
+            var categories = await _db.Categories.OrderBy(c => c.Name).ToListAsync();
+            var counts = await _db.Products
+                .Where(p => p.Category != null && p.Category != "")
+                .GroupBy(p => p.Category!)
+                .Select(g => new { Name = g.Key, Count = g.Count() })
+                .ToListAsync();
+
+            var vm = new AdminCategoryListViewModel
+            {
+                Categories = categories.Select(c => new AdminCategoryRow
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    ProductCount = counts.FirstOrDefault(x =>
+                        string.Equals(x.Name, c.Name, StringComparison.OrdinalIgnoreCase))?.Count ?? 0
+                }).ToList()
+            };
+
+            return View(vm);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddCategory(string name)
+        {
+            name = name?.Trim() ?? "";
+            if (name.Length == 0)
+            {
+                TempData["ErrorMessage"] = "Името на категорията не може да е празно.";
+                return RedirectToAction(nameof(Categories));
+            }
+
+            var exists = await _db.Categories.AnyAsync(c => c.Name.ToLower() == name.ToLower());
+            if (exists)
+            {
+                TempData["ErrorMessage"] = $"Категорията \"{name}\" вече съществува.";
+                return RedirectToAction(nameof(Categories));
+            }
+
+            _db.Categories.Add(new Category { Name = name });
+            await _db.SaveChangesAsync();
+            await LogAuditAsync("CategoryCreated", $"Добавена категория: {name}", "Category", name);
+
+            TempData["SuccessMessage"] = $"Категорията \"{name}\" беше добавена.";
+            return RedirectToAction(nameof(Categories));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RenameCategory(Guid id, string newName)
+        {
+            var category = await _db.Categories.FindAsync(id);
+            if (category == null) return NotFound();
+
+            newName = newName?.Trim() ?? "";
+            if (newName.Length == 0)
+            {
+                TempData["ErrorMessage"] = "Новото име не може да е празно.";
+                return RedirectToAction(nameof(Categories));
+            }
+
+            var duplicate = await _db.Categories.AnyAsync(c =>
+                c.Id != id && c.Name.ToLower() == newName.ToLower());
+            if (duplicate)
+            {
+                TempData["ErrorMessage"] = $"Категорията \"{newName}\" вече съществува.";
+                return RedirectToAction(nameof(Categories));
+            }
+
+            var oldName = category.Name;
+            category.Name = newName;
+
+            // Keep product category strings in sync
+            var products = await _db.Products
+                .Where(p => p.Category != null && p.Category.ToLower() == oldName.ToLower())
+                .ToListAsync();
+            foreach (var p in products)
+                p.Category = newName;
+
+            await _db.SaveChangesAsync();
+            await LogAuditAsync("CategoryRenamed",
+                $"Категория: {oldName} → {newName} ({products.Count} продукта)", "Category", id.ToString());
+
+            TempData["SuccessMessage"] = $"Категорията беше преименувана на \"{newName}\".";
+            return RedirectToAction(nameof(Categories));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteCategory(Guid id)
+        {
+            var category = await _db.Categories.FindAsync(id);
+            if (category == null) return NotFound();
+
+            var productCount = await _db.Products.CountAsync(p =>
+                p.Category != null && p.Category.ToLower() == category.Name.ToLower());
+            if (productCount > 0)
+            {
+                TempData["ErrorMessage"] =
+                    $"Категорията \"{category.Name}\" се използва от {productCount} продукта и не може да бъде изтрита. Първо прехвърлете продуктите в друга категория.";
+                return RedirectToAction(nameof(Categories));
+            }
+
+            _db.Categories.Remove(category);
+            await _db.SaveChangesAsync();
+            await LogAuditAsync("CategoryDeleted", $"Изтрита категория: {category.Name}", "Category", id.ToString());
+
+            TempData["SuccessMessage"] = $"Категорията \"{category.Name}\" беше изтрита.";
+            return RedirectToAction(nameof(Categories));
         }
 
         // ─── AUDIT LOG ──────────────────────────────────────────────────────────

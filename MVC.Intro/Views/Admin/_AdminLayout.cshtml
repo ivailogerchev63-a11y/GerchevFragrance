@@ -207,6 +207,9 @@
             <li><a asp-controller="Admin" asp-action="Collections">
                 <i class="bi bi-collection"></i> Колекции & Начало
             </a></li>
+            <li><a asp-controller="Admin" asp-action="Categories" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Categories" ? "active" : "")">
+                <i class="bi bi-tags"></i> Категории
+            </a></li>
         </ul>
 
         <div class="sidebar-label">Продажби</div>

@@ -1,0 +1,66 @@
+@model AdminCategoryListViewModel
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Категории";
+    ViewData["PageTitle"] = "Категории";
+}
+
+<!-- Add category -->
+<div class="admin-section mb-4">
+    <div class="admin-section-header"><h5><i class="bi bi-plus-circle me-2"></i>Добавяне на категория</h5></div>
+    <div class="admin-section-body">
+        <form method="post" asp-action="AddCategory" class="d-flex gap-2 flex-wrap">
+            @Html.AntiForgeryToken()
+            <input type="text" name="name" class="form-control-dark" placeholder="Име на новата категория…" style="width:280px;" maxlength="50" required />
+            <button type="submit" class="btn-admin-gold">Добави</button>
+        </form>
+    </div>
+</div>
+
+<div class="admin-section">
+    <div class="admin-section-header">
+        <h5>Всички категории (@Model.Categories.Count)</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Продукти</th>
+                    <th style="width:340px;">Преименуване</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.Categories)
+                {
+                    <tr>
+                        <td style="font-weight:600;">@c.Name</td>
+                        <td><span class="badge-admin @(c.ProductCount > 0 ? "badge-confirmed" : "")">@c.ProductCount</span></td>
+                        <td>
+                            <form method="post" asp-action="RenameCategory" class="d-flex gap-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@c.Id" />
+                                <input type="text" name="newName" value="@c.Name" class="form-control-dark" style="padding:6px 10px;font-size:0.8rem;" maxlength="50" required />
+                                <button type="submit" class="btn-admin-outline btn-admin-sm">Запази</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" asp-action="DeleteCategory" onsubmit="return confirm('Сигурни ли сте, че искате да изтриете категорията &quot;@c.Name&quot;?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@c.Id" />
+                                <button type="submit" class="btn-admin-danger btn-admin-sm" @(c.ProductCount > 0 ? "disabled" : "")>
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Categories.Any())
+                {
+                    <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:30px;">Няма категории.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
